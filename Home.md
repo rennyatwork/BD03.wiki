@@ -28,7 +28,8 @@ La version utilisée est [https://download.oracle.com/otn-pub/java/jdk/8u191-b12
 `sudo apt update`
 
 Ensuite, éditer le fichier /etc/elasticsearch/elsaticsearch.yml et décommenter la ligne qui comment par network.host
-<<colocar aqui img elasticsearch.yml>>
+
+---> colocar aqui img elasticsearch.yml <----
 
 Sauvegarder et quitter
 
@@ -44,5 +45,6 @@ Tester elasticsearch:
 `curl -X GET "localhost:9200"`
 
 La sortie semble à cela:
-<< 15-sortieElasticSearch >>
+
+---> 15-sortieElasticSearch <---
 
