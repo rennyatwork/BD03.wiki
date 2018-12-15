@@ -48,3 +48,14 @@ La sortie semble à cela:
 
 ---> 15-sortieElasticSearch <---
 
+5. Installation et configuration Kibana
+L'installation de Kibana sous Ubuntu est simple:
+
+`sudo apt install kibana`
+
+Ensuite, activer et initialiser le service:
+
+`sudo systemctl enable kibana`
+
+`sudo systemctl start kibana`
+
