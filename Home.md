@@ -109,3 +109,8 @@ Si tout se passe bien, on continue avec les commandes:
 et
 
 `sudo ufw allow 'Nginx Full'`
+
+Kibana doit être accessible via son FQDN ou adresse IP.
+Ouvrer un navigateur et essayer:
+
+`http://your_server_ip/status`
