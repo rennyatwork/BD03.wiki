@@ -59,3 +59,14 @@ Ensuite, activer et initialiser le service:
 
 `sudo systemctl start kibana`
 
+6. [Étape facultative] Configuration nginx
+Kibana est configuré pour écouter seulement sur localhost. Pour permettre un accès externe, il faut configurer nginx. Pour notre besoin, cette étape et facultative.
+
+Pour configurer nginx:
+`echo "kibanaadmin:`openssl passwd -apr1`" | sudo tee -a /etc/nginx/htpasswd.users`
+
+Ensuite, donner un mot de passe à l'utilisateur kibanaadmin (et mémoriser-le!)
+
+Ensuite, crér un fichier de bloc nginx (remplacer \<FQDN\> avec votre FQDN):
+
+`sudo nano /etc/nginx/sites-available/<FQDN>`
