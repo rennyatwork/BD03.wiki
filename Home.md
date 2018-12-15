@@ -215,6 +215,6 @@ Si tout va bien, continuer avec les commandes:
 
 `sudo systemctl enable logstash`
 
-
+## Installation et configuration de Filebeat
 
 
