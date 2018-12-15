@@ -59,6 +59,16 @@ Ensuite, activer et initialiser le service:
 
 `sudo systemctl start kibana`
 
+Si tout se passe bien, vous pouvez ouvrir le navigateur et aller à l'adresse suivante:
+
+[http://localhost:5601](http://localhost:5601)
+
+Si c'est la première fois que vous utilisez kibana, vous verrez quelque chose comme cela:
+
+-----> ajouter ici image welcome to Kibana <----------
+
+
+
 6. [Étape facultative] Configuration nginx
 Kibana est configuré pour écouter seulement sur localhost. Pour permettre un accès externe, il faut configurer nginx. Pour notre besoin, cette étape et facultative.
 
@@ -114,3 +124,9 @@ Kibana doit être accessible via son FQDN ou adresse IP.
 Ouvrer un navigateur et essayer:
 
 `http://your_server_ip/status`
+
+Si c'est la première fois que vous utilisez kibana, vous verrez quelque chose comme cela:
+
+-----> ajouter ici image welcome to Kibana <----------
+
+
