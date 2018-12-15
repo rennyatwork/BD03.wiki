@@ -217,4 +217,17 @@ Si tout va bien, continuer avec les commandes:
 
 ## Installation et configuration de Filebeat
 
+Filebeat set à collecter des fichiers des logs et les envoyer à Logstash ou Elasticsearch.
 
+L'installation sous Ubuntu est simple:
+
+`sudo apt install filebeat`
+
+Ensuite, on configure Filebeat pour qu'il se connecte à Logstash. Pour ce faire, éditer le fichier **/etc/filebeat/filebeat.yml** . Ce que l'on va faire c'est commenter la ligne output.elasticsearch. Elle doit se sembler à la figure en bas:
+
+---------->   30-filebeatConfig.png <----------
+
+Toujours dans le même fichier, configure la section output.logstash. Enlever le \"#\" devat les lignes output.logstash et hosts:
+
+
+----------> 35-filebeat-Logstash.png <------------------
