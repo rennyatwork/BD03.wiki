@@ -65,8 +65,30 @@ Kibana est configuré pour écouter seulement sur localhost. Pour permettre un a
 Pour configurer nginx:
 `echo "kibanaadmin:`openssl passwd -apr1`" | sudo tee -a /etc/nginx/htpasswd.users`
 
-Ensuite, donner un mot de passe à l'utilisateur kibanaadmin (et mémoriser-le!)
+Donner un mot de passe à l'utilisateur kibanaadmin (et mémoriser-le!)
 
 Ensuite, crér un fichier de bloc nginx (remplacer \<FQDN\> avec votre FQDN):
 
 `sudo nano /etc/nginx/sites-available/<FQDN>`
+
+La prochain étape est configurer le fichier /etc/nginx/sites-available/\<FQDN\> que vous venez de créer:
+
+`
+server {
+    listen 80;
+
+    server_name \<FQDN\>;
+
+    auth_basic "Restricted Access";
+    auth_basic_user_file /etc/nginx/htpasswd.users;
+
+    location / {
+        proxy_pass http://localhost:5601;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
+`
