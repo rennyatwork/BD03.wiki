@@ -71,7 +71,7 @@ Ensuite, crér un fichier de bloc nginx (remplacer \<FQDN\> avec votre FQDN):
 
 `sudo nano /etc/nginx/sites-available/<FQDN>`
 
-La prochain étape est configurer le fichier /etc/nginx/sites-available/\<FQDN\> que vous venez de créer:
+La prochaine étape est la configuration le fichier /etc/nginx/sites-available/\<FQDN\> que vous venez de créer:
 
 `
 server {
@@ -92,3 +92,20 @@ server {
     }
 }
 `
+Après ça, il faut crér un lien symbolique vers le répertoire sites-enabled:
+
+`sudo ln -s /etc/nginx/sites-available/\<FQDN\>/etc/nginx/sites-enabled/\<FQDN\>`
+
+Pour vérifier si la syntaxe est correcte:
+
+`sudo nginx -t`
+
+La sortie doit être "syntax is ok"
+
+Si tout se passe bien, on continue avec les commandes:
+
+`sudo nginx -t`
+
+et
+
+`sudo ufw allow 'Nginx Full'`
