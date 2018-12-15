@@ -16,7 +16,7 @@ La version utilisée est [https://download.oracle.com/otn-pub/java/jdk/8u191-b12
 * /etc/hosts. Attention au FQDN
 * /etc/hostname
 
-3. Ensuite, obtention et installation d'elastic search
+## Obtention et installation d'elastic search
 
 - Importer la clé pourle gestionnaire de packages
 `$ wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -`
@@ -33,7 +33,7 @@ Ensuite, éditer le fichier /etc/elasticsearch/elsaticsearch.yml et décommenter
 
 Sauvegarder et quitter
 
-4. Initialiser, activer et tester elasticsearh.
+### Initialiser, activer et tester elasticsearh.
 
 Pour initiliaser:
 `sudo systemctl start elasticsearch`
@@ -48,7 +48,7 @@ La sortie semble à cela:
 
 ---> 15-sortieElasticSearch <---
 
-5. Installation et configuration Kibana
+## Installation et configuration Kibana
 L'installation de Kibana sous Ubuntu est simple:
 
 `sudo apt install kibana`
@@ -69,7 +69,7 @@ Si c'est la première fois que vous utilisez kibana, vous verrez quelque chose c
 
 
 
-6. [Étape facultative] Configuration nginx
+## [Étape facultative] Configuration nginx
 Kibana est configuré pour écouter seulement sur localhost. Pour permettre un accès externe, il faut configurer nginx. Pour notre besoin, cette étape et facultative.
 
 Pour configurer nginx:
@@ -83,8 +83,7 @@ Ensuite, crér un fichier de bloc nginx (remplacer \<FQDN\> avec votre FQDN):
 
 La prochaine étape est la configuration le fichier /etc/nginx/sites-available/\<FQDN\> que vous venez de créer:
 
-`
-server {
+`server {
     listen 80;
 
     server_name \<FQDN\>;
@@ -100,8 +99,8 @@ server {
         proxy_set_header Host $host;
         proxy_cache_bypass $http_upgrade;
     }
-}
-`
+}`
+
 Après ça, il faut crér un lien symbolique vers le répertoire sites-enabled:
 
 `sudo ln -s /etc/nginx/sites-available/\<FQDN\>/etc/nginx/sites-enabled/\<FQDN\>`
