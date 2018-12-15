@@ -204,7 +204,7 @@ Crér le fichier d'output /etc/logstash/conf.d/30-elasticsearch-output.conf.
 }`
 
 ### Tester et initialiser le service
-Pour tester la configuration:
+Pour tester la configuration (ça peut prendre un peu de temps pour la commande finaliser):
 `sudo -u logstash /usr/share/logstash/bin/logstash --path.settings /etc/logstash -t`
 
 Le résultat attendu est "Configuration OK"
