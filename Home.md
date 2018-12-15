@@ -69,11 +69,17 @@ Si c'est la première fois que vous utilisez kibana, vous verrez quelque chose c
 
 
 
-## [Étape facultative] Configuration nginx
-Kibana est configuré pour écouter seulement sur localhost. Pour permettre un accès externe, il faut configurer nginx. Pour notre besoin, cette étape et facultative.
+## Configuration nginx
+Kibana est configuré pour écouter seulement sur localhost. Pour permettre un accès externe, il faut configurer nginx. 
+
+### Installer et configurer nginx:
+
+`sudo apt install nginx`
+
 
 Pour configurer nginx:
-`echo "kibanaadmin:`openssl passwd -apr1`" | sudo tee -a /etc/nginx/htpasswd.users`
+
+**echo "kibanaadmin:`openssl passwd -apr1`" | sudo tee -a /etc/nginx/htpasswd.users**
 
 Donner un mot de passe à l'utilisateur kibanaadmin (et mémoriser-le!)
 
@@ -229,5 +235,48 @@ Ensuite, on configure Filebeat pour qu'il se connecte à Logstash. Pour ce faire
 
 Toujours dans le même fichier, configure la section output.logstash. Enlever le \"#\" devat les lignes output.logstash et hosts:
 
-
 ----------> 35-filebeat-Logstash.png <------------------
+
+Sauvegarder le fichier et quitter.
+
+Ensuite, activer filebeat:
+
+`sudo filebeat modules enable system`
+
+Et voir la liste de modules:
+
+`sudo filebeat modules list`
+
+La sortie des deux commandes semble à cela:
+
+--------> 40-filebeatListOutput  <------------
+
+La prochaine étape est de charger le template d'index d'Elasticsearch:
+
+`sudo filebeat setup --template -E output.logstash.enabled=false -E 'output.elasticsearch.hosts=["localhost:9200"]'`
+
+Filebeat vient avec des exemples de dashboard Kibana qui vous permettent de visualiser des données de Filebeat dans Kibana. Pourtant, avant d'utiliser le dashboard il faut créer un patron d'index et charger les dashboards dans Kibana.
+
+Lorsque l'on charges les dashboards, Filebeat se connecte à Elasticsearch pour vérifiver la version de l'information. Pour charger les dashboards quand Lostash est activé, il faut désactiver l'output de Logstash et activer l'output d'Elasticsearch (la commande peut prendre un peu de temps pour finir d'exécuter):
+
+`sudo filebeat setup -e -E output.logstash.enabled=false -E output.elasticsearch.hosts=['localhost:9200'] -E setup.kibana.host=localhost:5601`
+
+### Initialiser et activer filebeat
+
+`sudo systemctl start filebeat`
+
+`sudo systemctl enable filebeat`
+
+Pour vérifier qu'Elasticsearch rećoit des données, exécuter la commande suivante:
+`curl -XGET 'http://localhost:9200/filebeat-*/_search?pretty'`
+
+La sortie doit être quelque chose comme:
+
+-------->  45-filebeat-curl <-----------
+
+L'important est que ça sorte quelque chose différente de 0.
+
+Une sortie comme celle-ci est mauvaise:
+
+---------> 46 filebeat bad result  <-------------
+
